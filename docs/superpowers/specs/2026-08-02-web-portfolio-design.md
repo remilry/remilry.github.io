@@ -34,14 +34,21 @@ rather than loud or engineer-coded.
 
 Theme tokens (defined once in `src/styles/global.css`, consumed by Tailwind):
 
-| Token          | Value     | Use                                  |
-| -------------- | --------- | ------------------------------------ |
-| `paper`        | `#faf9f7` | page background                      |
-| `ink`          | `#17150f` | primary text                         |
-| `ink-muted`    | `#6b6456` | body copy, roles, descriptions       |
-| `ink-faint`    | `#a09883` | eyebrows, metadata, uppercase labels |
-| `rule`         | `#ddd8cd` | hairline dividers, card borders      |
-| `tile`         | `#e8e3d8` | cover-fallback tile background       |
+| Token       | Value     | Contrast on paper | Use                                                |
+| ----------- | --------- | ----------------- | -------------------------------------------------- |
+| `paper`     | `#faf9f7` | —                 | page background                                     |
+| `ink`       | `#17150f` | 16.9:1            | primary text                                        |
+| `ink-muted` | `#6b6456` | 5.6:1             | body copy, roles, descriptions                      |
+| `ink-faint` | `#6f685a` | 5.3:1             | eyebrows, metadata, uppercase labels                |
+| `rule`      | `#ddd8cd` | —                 | hairline dividers, card borders (non-text)          |
+| `tile`      | `#e8e3d8` | —                 | cover-fallback tile background (non-text)           |
+| `tile-ink`  | `#a09883` | 2.7:1             | cover-fallback lettering only — decorative, see below |
+
+The mockup's faint tone `#a09883` measures 2.7:1 against paper, below the 4.5:1 WCAG AA
+floor for small text. It is therefore demoted to `tile-ink` and permitted in exactly one
+place: the oversized title inside `CoverFallback`. That text is decorative — the same title
+is rendered as a real heading directly beneath the tile — so it carries no information a
+reader can lose. All actual small text uses `ink-faint` at `#6f685a`, which passes.
 
 Type: two roles only. The hero uses a Georgia/Times serif stack; everything else uses the
 system sans stack. No web fonts are loaded — this keeps the page at zero blocking requests
@@ -49,7 +56,7 @@ and is part of why it renders instantly.
 
 ## Architecture
 
-Astro 5 (static output) + Tailwind 4 via `@tailwindcss/vite` + TypeScript. Astro renders
+Astro 7 (static output) + Tailwind 4 via `@tailwindcss/vite` + TypeScript 5. Astro renders
 to plain HTML and ships zero client JavaScript by default; nothing on this page needs a
 runtime, so that default stands.
 
@@ -69,6 +76,9 @@ portfolio/
       ProjectCard.astro
       CoverFallback.astro
       ContactBlock.astro
+    lib/
+      sortProjects.ts       # pure sort comparator — the only unit-tested code
+      sortProjects.test.ts
     layouts/BaseLayout.astro
     pages/index.astro
     styles/global.css
@@ -127,6 +137,7 @@ export const site = {
 | `stack`   | string[]   | yes      | Min 1 entry                                      |
 | `url`     | string.url | no       | Live site or App Store listing                   |
 | `cover`   | `image()`  | no       | Path into `src/assets/covers/`                   |
+| `coverAlt`| string     | no       | Alt text. Defaults to `"<title> — site cover"`   |
 | `featured`| boolean    | no       | Defaults false; pins to the top of the grid      |
 | `draft`   | boolean    | no       | Defaults false; excluded from the grid           |
 
@@ -175,8 +186,8 @@ No about section and no skills row: the hero pitch covers identity, and the per-
 `role` and `stack` lines cover capability. Adding either would repeat information the page
 already carries.
 
-Responsive behaviour: two-column grid above 780px, single column below. Cards keep a
-16:10 cover ratio at every width.
+Responsive behaviour: two-column grid at Tailwind's `md` breakpoint (768px) and above,
+single column below. Cards keep a 16:10 cover ratio at every width.
 
 ## Error handling
 
@@ -190,7 +201,9 @@ thing that changes routinely.
 - **No cover at all** — not an error. Renders `CoverFallback`.
 - **No `url`** — not an error. The card renders without a link or `↗` affordance.
 - **External links** — `target="_blank"` with `rel="noopener noreferrer"`.
-- **Missing `public/cv.pdf`** — ships as a placeholder file so the link is never dead.
+- **No CV yet** — `site.cv` is nullable. When null, `ContactBlock` omits the CV link
+  entirely rather than shipping a placeholder PDF that downloads as a blank page. A dead
+  link costs a recruiter's trust; an absent one costs nothing.
 
 ## Verification
 
@@ -198,11 +211,16 @@ thing that changes routinely.
 - `npm run build` — the real gate. Schema violations and unresolvable image paths fail here.
 - Manual check of the built output at two viewport widths.
 
-There are no unit tests. The repository contains no logic that isn't Astro's rendering or
-zod's validation — testing it would assert that other people's libraries work. The earlier
-draft of this design included a cover-capture script, which did contain testable logic;
-that script was cut, and its tests went with it. If real logic is added later, it gets
-tests then.
+- `npm test` — Vitest against `src/lib/sortProjects.ts`.
+
+The sort comparator is the one piece of genuine logic in the repository: featured-first,
+then year descending across values like `2023–24`, then a stable tiebreak. An earlier draft
+of this spec claimed there was nothing worth unit-testing; that was wrong — the comparator
+is exactly the kind of ordering rule that breaks silently and is invisible in a build. It
+is extracted to a pure function and tested directly.
+
+Everything else is Astro rendering and zod validation, and gets no unit tests, because
+testing it would assert that other people's libraries work.
 
 ## Deployment
 
