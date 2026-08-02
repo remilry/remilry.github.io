@@ -46,4 +46,20 @@ describe('sortProjects', () => {
     sortProjects(input);
     expect(input.map((p) => p.id)).toEqual(snapshot);
   });
+
+  it('ranks a range above a single year that starts the same year', () => {
+    const input = [project('aaa-single', '2025'), project('zzz-ongoing', '2025–26')];
+    expect(sortProjects(input).map((p) => p.id)).toEqual(['zzz-ongoing', 'aaa-single']);
+  });
+
+  it('rolls a two-digit suffix into the next century when it would precede the start', () => {
+    // 1999–02 ends in 2002, not 1902 — so it outranks a range ending in 2001.
+    const input = [project('ends-2001', '1999–01'), project('ends-2002', '1999–02')];
+    expect(sortProjects(input).map((p) => p.id)).toEqual(['ends-2002', 'ends-2001']);
+  });
+
+  it('accepts a four-digit range suffix', () => {
+    const input = [project('shorter', '2020-2021'), project('longer', '2020-2024')];
+    expect(sortProjects(input).map((p) => p.id)).toEqual(['longer', 'shorter']);
+  });
 });
