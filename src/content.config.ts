@@ -14,7 +14,7 @@ const projects = defineCollection({
       role: z.string().min(1),
       summary: z.string().min(1).max(160),
       stack: z.array(z.string().min(1)).min(1),
-      url: z.string().url().optional(),
+      url: z.url().optional(),
       cover: image().optional(),
       coverAlt: z.string().min(1).optional(),
       featured: z.boolean().default(false),
