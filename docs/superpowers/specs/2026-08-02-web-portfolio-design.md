@@ -62,7 +62,7 @@ runtime, so that default stands.
 
 ```
 portfolio/
-  astro.config.mjs
+  astro.config.ts
   tsconfig.json
   package.json
   site.config.ts              # identity + contact, single source of truth

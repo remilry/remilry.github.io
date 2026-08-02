@@ -46,7 +46,7 @@ satisfy a habit; do not skip the stated gate either.
 | File | Responsibility |
 | --- | --- |
 | `package.json` | Scripts and pinned dependencies |
-| `astro.config.mjs` | Static output, site URL, Tailwind Vite plugin |
+| `astro.config.ts` | Static output, site URL, Tailwind Vite plugin |
 | `tsconfig.json` | Strict TS, Astro base config |
 | `site.config.ts` | Identity + contact. Single source of truth, imported by 3 components |
 | `src/styles/global.css` | Tailwind import + `@theme` colour and font tokens |
@@ -74,7 +74,7 @@ a page that serves and builds, so every later task has a working gate.
 
 **Files:**
 - Create: `package.json`
-- Create: `astro.config.mjs`
+- Create: `astro.config.ts`
 - Create: `tsconfig.json`
 - Create: `site.config.ts`
 - Create: `src/styles/global.css`
@@ -128,7 +128,7 @@ Run: `npm install`
 Expected: completes without `ERESOLVE` errors. If npm reports a peer conflict mentioning
 `typescript`, you have the wrong TS major — confirm `npm ls typescript` shows a `5.x`.
 
-- [ ] **Step 3: Create `astro.config.mjs`**
+- [ ] **Step 3: Create `astro.config.ts`**
 
 ```js
 // @ts-check
@@ -303,7 +303,7 @@ Stop the dev server when done.
 - [ ] **Step 12: Commit**
 
 ```bash
-git add package.json package-lock.json astro.config.mjs tsconfig.json site.config.ts src public
+git add package.json package-lock.json astro.config.ts tsconfig.json site.config.ts src public
 git commit -m "chore: scaffold astro site with editorial theme tokens"
 ```
 
@@ -906,7 +906,7 @@ Expected, in this order: one `<h1>` (the hero pitch), then `<h2>` (Selected work
 three `<h3>` (project titles), then `<h2>` (Contact). There must be exactly one `<h1>` and
 no skipped levels.
 
-Run: `grep -c 'rel="noopener noreferrer"' dist/index.html`
+Run: `grep -o 'rel="noopener noreferrer"' dist/index.html | wc -l`
 Expected: 3 — two project links plus LinkedIn. Every `target="_blank"` must be paired with
 it; if the counts of `target="_blank"` and `rel="noopener noreferrer"` differ, fix the
 mismatch.
@@ -1027,7 +1027,7 @@ After Task 6, these placeholders remain for the user to replace. They are intent
 guessed:
 
 - `site.config.ts` → `pitch`, `intro`, `linkedin`, `url`
-- `astro.config.mjs` → `site`
+- `astro.config.ts` → `site`
 - The three example projects in `src/content/projects/`
 - Cover images in `src/assets/covers/`
 - `public/cv.pdf`, plus setting `site.cv`
