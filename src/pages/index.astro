@@ -1,12 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
+import ContactBlock from '../components/ContactBlock.astro';
 ---
 
 <BaseLayout>
   <div class="mx-auto max-w-5xl px-6 py-14 sm:px-10 sm:py-20">
+    <Hero />
     <main>
       <ProjectGrid />
     </main>
+    <ContactBlock />
   </div>
 </BaseLayout>

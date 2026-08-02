@@ -1,0 +1,35 @@
+---
+import { site } from '../../site.config';
+---
+
+<footer class="mt-24 border-t border-rule pt-8">
+  <h2 class="text-[11px] uppercase tracking-[0.16em] text-ink-faint">Contact</h2>
+
+  <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
+    <li>
+      <a class="underline-offset-4 hover:underline focus-visible:underline" href={`mailto:${site.email}`}>
+        {site.email}
+      </a>
+    </li>
+    <li>
+      <a
+        class="underline-offset-4 hover:underline focus-visible:underline"
+        href={site.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn <span aria-hidden="true">↗</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </li>
+    {
+      site.cv && (
+        <li>
+          <a class="underline-offset-4 hover:underline focus-visible:underline" href={site.cv}>
+            Download CV (PDF)
+          </a>
+        </li>
+      )
+    }
+  </ul>
+</footer>
