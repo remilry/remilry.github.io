@@ -1,0 +1,25 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().min(1),
+      client: z.string().min(1).optional(),
+      year: z
+        .string()
+        .regex(/^\d{4}([–-]\d{2,4})?$/, 'year must look like "2024" or "2023–24"'),
+      role: z.string().min(1),
+      summary: z.string().min(1).max(160),
+      stack: z.array(z.string().min(1)).min(1),
+      url: z.string().url().optional(),
+      cover: image().optional(),
+      coverAlt: z.string().min(1).optional(),
+      featured: z.boolean().default(false),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { projects };
