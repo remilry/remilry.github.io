@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import { sortProjects } from '../lib/sortProjects';
+import ProjectCard from './ProjectCard.astro';
+
+const entries = await getCollection('projects', ({ data }) => !data.draft);
+const projects = sortProjects(entries);
+---
+
+<section aria-labelledby="work-heading" class="mt-16">
+  <h2 id="work-heading" class="text-[11px] uppercase tracking-[0.16em] text-ink-faint">
+    Selected work
+  </h2>
+  <div class="mt-6 grid gap-10 md:grid-cols-2 md:gap-x-8 md:gap-y-14">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</section>

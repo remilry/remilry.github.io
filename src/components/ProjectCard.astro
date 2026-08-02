@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import CoverFallback from './CoverFallback.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, client, year, role, summary, stack, url, cover, coverAlt } = project.data;
+const meta = [role, ...stack, year].join(' · ');
+---
+
+<article>
+  {
+    cover ? (
+      <Image
+        src={cover}
+        alt={coverAlt ?? `${title} — site cover`}
+        widths={[400, 800, 1200]}
+        sizes="(min-width: 768px) 45vw, 90vw"
+        class="aspect-[16/10] w-full rounded-sm border border-rule object-cover"
+      />
+    ) : (
+      <CoverFallback title={title} />
+    )
+  }
+
+  <h3 class="mt-4 text-[17px] font-medium tracking-tight">
+    {
+      url ? (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline-offset-4 hover:underline focus-visible:underline"
+        >
+          {title} <span aria-hidden="true">↗</span>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      ) : (
+        title
+      )
+    }
+  </h3>
+
+  {client && <p class="mt-1 text-[13px] text-ink-faint">{client}</p>}
+
+  <p class="mt-2 text-[13px] leading-relaxed text-ink-muted">{summary}</p>
+
+  <p class="mt-3 text-[11px] uppercase tracking-[0.1em] text-ink-faint">{meta}</p>
+</article>

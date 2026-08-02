@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div
+  class="grid aspect-[16/10] place-items-center rounded-sm border border-rule bg-tile px-6"
+  aria-hidden="true"
+>
+  <span class="text-center font-serif text-2xl leading-tight text-tile-ink">{title}</span>
+</div>
