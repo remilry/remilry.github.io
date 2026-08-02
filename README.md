@@ -35,7 +35,7 @@ draft: false                 # optional — true hides it
 Fields are validated at build time. A malformed file fails `npm run build` and names itself
 in the error, so a broken card can never reach production.
 
-Ordering: featured first, then year descending, then filename.
+Ordering: featured first, then year descending, then filename ascending.
 
 ## Adding a cover image
 
@@ -44,7 +44,7 @@ Ordering: featured first, then year descending, then filename.
 
 ```yaml
 cover: ../../assets/covers/my-project.jpg
-coverAlt: Optional. Defaults to "<title> — site cover".
+coverAlt: A short description of the image   # optional; defaults to "<title> — site cover"
 ```
 
 Astro resizes and optimises it at build time. A project with no `cover` renders a

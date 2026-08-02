@@ -19,6 +19,6 @@ export function sortProjects<T extends SortableProject>(projects: readonly T[]):
     const byYear = startYear(b.data.year) - startYear(a.data.year);
     if (byYear !== 0) return byYear;
 
-    return a.id.localeCompare(b.id);
+    return a.id.localeCompare(b.id, 'en');
   });
 }

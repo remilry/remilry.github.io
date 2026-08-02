@@ -1,9 +1,9 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import { site } from './site.config';
 
 export default defineConfig({
-  site: 'https://example.com',
+  site: site.url,
   output: 'static',
   vite: {
     plugins: [tailwindcss()],

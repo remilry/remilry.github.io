@@ -24,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:43
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body class="bg-paper text-ink antialiased">
     <slot />
