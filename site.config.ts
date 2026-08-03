@@ -19,13 +19,13 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   name: 'Rémi Leroy',
-  role: 'Mobile & web engineer',
-  pitch: 'I build mobile and web products that ship.',
+  role: 'Tech Lead, mobile & web',
+  pitch: 'I build mobile and web products used by up to 1.8 million people.',
   intro:
-    'Ten years across React Native and React, from public-health platforms to streaming apps used by millions.',
+    'Tech Lead at Theodo Apps in Paris. Three years of React Native, Expo and Next.js across media, sport and health — France Télévisions, AP-HP, Milleis, Decathlon. Relocating to the Geneva–Lausanne area.',
   available: true,
-  email: 'remi.leroy@theodo.com',
-  linkedin: 'https://www.linkedin.com/in/CHANGE-ME',
-  cv: null,
+  email: 'leroy.remi59@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/remi-leroy-2000',
+  cv: '/cv.pdf',
   url: 'https://example.com',
 };
