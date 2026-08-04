@@ -15,6 +15,8 @@ const projects = defineCollection({
       summary: z.string().min(1).max(160),
       stack: z.array(z.string().min(1)).min(1),
       url: z.url({ protocol: /^https?$/ }).optional(),
+      /** Secondary link, for a project that has both a store listing and a site. */
+      website: z.url({ protocol: /^https?$/ }).optional(),
       cover: image().optional(),
       coverAlt: z.string().min(1).optional(),
       featured: z.boolean().default(false),

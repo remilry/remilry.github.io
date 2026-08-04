@@ -8,8 +8,11 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, client, year, role, summary, stack, url, cover, coverAlt } = project.data;
+const { title, client, year, role, summary, stack, url, website, cover, coverAlt } =
+  project.data;
 const meta = [role, ...stack, year].join(' · ');
+// Shown as the secondary link's label, so it reads as a destination rather than "Website".
+const websiteLabel = website?.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 
 <article>
@@ -48,6 +51,22 @@ const meta = [role, ...stack, year].join(' · ');
   {client && <p class="mt-1 text-[13px] text-ink-faint">{client}</p>}
 
   <p class="mt-2 text-[13px] leading-relaxed text-ink-muted">{summary}</p>
+
+  {
+    website && (
+      <p class="mt-2 text-[13px]">
+        <a
+          href={website}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-ink-muted underline-offset-4 hover:underline focus-visible:underline"
+        >
+          {websiteLabel} <span aria-hidden="true">↗</span>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </p>
+    )
+  }
 
   <p class="mt-3 text-[11px] uppercase tracking-[0.1em] text-ink-faint">{meta}</p>
 </article>

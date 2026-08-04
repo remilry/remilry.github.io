@@ -27,15 +27,23 @@ role: Your role
 summary: One sentence, 160 characters maximum.
 stack: [React Native, TypeScript]
 url: https://example.com     # optional — omit and the card renders unlinked
+website: https://example.com # optional — a second link, for an app that also has a site
 featured: false              # optional — true pins it to the top
 draft: false                 # optional — true hides it
 ---
 ````
 
+`url` is the primary link and sits on the project title. `website` is optional and renders
+underneath the summary as a second link, labelled with its own domain — use it when a project
+has both a store listing and a site. Only http and https are accepted.
+
+`draft: true` hides a project from the page while keeping the file in the repo.
+
 Fields are validated at build time. A malformed file fails `npm run build` and names itself
 in the error, so a broken card can never reach production.
 
-Ordering: featured first, then year descending, then filename ascending.
+Ordering: featured first, then year descending (a range's end year breaks a tie on its start
+year, so `2025-2026` outranks `2025`), then filename ascending.
 
 ## Adding a cover image
 
