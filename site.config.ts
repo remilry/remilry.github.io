@@ -1,12 +1,18 @@
-export interface SiteConfig {
-  /** Displayed top-left. */
-  name: string;
+import type { Locale } from "./src/i18n/ui";
+
+/** Copy that differs between languages. */
+export interface LocalizedSite {
   /** Used in the page title, not rendered on the page itself. */
   role: string;
   /** The large serif headline. One sentence. */
   pitch: string;
   /** The muted paragraph under the headline. */
   intro: string;
+}
+
+export interface SiteConfig {
+  /** Displayed top-left. */
+  name: string;
   /** Shows the "Available for work" marker when true. */
   available: boolean;
   email: string;
@@ -15,18 +21,31 @@ export interface SiteConfig {
   cv: string | null;
   /** Canonical origin, used for canonical and Open Graph URLs. */
   url: string;
+  /** Per-locale copy, keyed by locale. */
+  content: Record<Locale, LocalizedSite>;
 }
 
 export const site: SiteConfig = {
   name: "Rémi Leroy",
-  role: "Tech Lead, mobile & web",
-  pitch:
-    "I build mobile and web products that scale from a first release to millions of users.",
-  intro:
-    "Tech Lead at Theodo Apps in Paris, building with React Native, Expo and Next.js across media, sport, health and fintech. Relocating to the Geneva–Lausanne area.",
   available: true,
   email: "leroy.remi59@gmail.com",
   linkedin: "https://www.linkedin.com/in/remi-leroy-2000",
   cv: "/cv.pdf",
   url: "https://example.com",
+  content: {
+    en: {
+      role: "Tech Lead, mobile & web",
+      pitch:
+        "I build mobile and web products that scale from a first release to millions of users.",
+      intro:
+        "Tech Lead at Theodo Apps in Paris, building with React Native, Expo and Next.js across media, sport, health and fintech. Relocating to the Geneva–Lausanne area.",
+    },
+    fr: {
+      role: "Tech Lead, mobile & web",
+      pitch:
+        "Je conçois des produits mobiles et web, du premier lancement à des millions d'utilisateurs.",
+      intro:
+        "Tech Lead chez Theodo Apps à Paris, je développe avec React Native, Expo et Next.js dans les médias, le sport, la santé et la fintech. En cours d’installation dans la région de Genève–Lausanne.",
+    },
+  },
 };

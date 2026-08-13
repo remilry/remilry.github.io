@@ -28,6 +28,15 @@ const projects = defineCollection({
       coverAlt: z.string().min(1).optional(),
       featured: z.boolean().default(false),
       draft: z.boolean().default(false),
+      /** French translations. Any field left out falls back to English. */
+      fr: z
+        .object({
+          role: z.string().min(1).optional(),
+          summary: z.string().min(1).max(160).optional(),
+          contribution: z.string().min(1).max(180).optional(),
+          coverAlt: z.string().min(1).optional(),
+        })
+        .optional(),
     }),
 });
 

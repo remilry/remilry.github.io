@@ -1,29 +1,51 @@
 ---
-import '../styles/global.css';
-import { site } from '../../site.config';
+import "../styles/global.css";
+import { site } from "../../site.config";
+import { locales, localePath, defaultLocale, type Locale } from "../i18n/ui";
 
 interface Props {
+  locale?: Locale;
   title?: string;
   description?: string;
 }
 
-const { title = `${site.name} — ${site.role}`, description = site.intro } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'http://localhost:4321');
+const { locale = defaultLocale, title, description } = Astro.props;
+const copy = site.content[locale];
+const origin = Astro.site ?? new URL("http://localhost:4321");
+
+const pageTitle = title ?? `${site.name} — ${copy.role}`;
+const pageDescription = description ?? copy.intro;
+const canonical = new URL(localePath[locale], origin);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical.href} />
+    {
+      locales.map((code) => (
+        <link
+          rel="alternate"
+          hreflang={code}
+          href={new URL(localePath[code], origin).href}
+        />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(localePath[defaultLocale], origin).href}
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={locale === "fr" ? "fr_FR" : "en_US"} />
     <meta name="twitter:card" content="summary" />
   </head>
   <body class="bg-paper text-ink antialiased">

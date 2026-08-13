@@ -1,5 +1,14 @@
 ---
 import { site } from "../../site.config";
+import { t, type Locale } from "../i18n/ui";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = site.content[locale];
 ---
 
 <header>
@@ -7,20 +16,23 @@ import { site } from "../../site.config";
     class="flex items-baseline justify-between gap-4 border-b border-rule pb-6"
   >
     <p class="text-[15px] font-medium">{site.name}</p>
-    {
-      site.available && (
-        <p class="text-[13px] text-ink-faint">Available for work</p>
-      )
-    }
+    <div class="flex items-baseline gap-4">
+      {
+        site.available && (
+          <p class="text-[13px] text-ink-faint">{t(locale, "availableForWork")}</p>
+        )
+      }
+      <LanguageSwitcher locale={locale} />
+    </div>
   </div>
 
   <h1
     class="mt-9 max-w-[30ch] font-serif text-[34px] leading-[1.18] tracking-tight sm:text-[42px]"
   >
-    {site.pitch}
+    {copy.pitch}
   </h1>
 
   <p class="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-ink-muted">
-    {site.intro}
+    {copy.intro}
   </p>
 </header>

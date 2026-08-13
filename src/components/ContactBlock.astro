@@ -1,9 +1,18 @@
 ---
-import { site } from '../../site.config';
+import { site } from "../../site.config";
+import { t, type Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
 ---
 
 <footer class="mt-24 border-t border-rule pt-8">
-  <h2 class="text-[11px] uppercase tracking-[0.16em] text-ink-faint">Contact</h2>
+  <h2 class="text-[11px] uppercase tracking-[0.16em] text-ink-faint">
+    {t(locale, "contact")}
+  </h2>
 
   <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
     <li>
@@ -18,15 +27,15 @@ import { site } from '../../site.config';
         target="_blank"
         rel="noopener noreferrer"
       >
-        LinkedIn <span aria-hidden="true">↗</span>
-        <span class="sr-only">(opens in a new tab)</span>
+        {t(locale, "linkedin")} <span aria-hidden="true">↗</span>
+        <span class="sr-only">{t(locale, "opensInNewTab")}</span>
       </a>
     </li>
     {
       site.cv && (
         <li>
           <a class="underline-offset-4 hover:underline focus-visible:underline" href={site.cv}>
-            Download CV (PDF)
+            {t(locale, "downloadCv")}
           </a>
         </li>
       )

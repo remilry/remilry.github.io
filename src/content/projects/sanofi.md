@@ -10,4 +10,8 @@ stack: [Next.js, React, TypeScript]
 url: https://www.livingwithcopd.com/fr
 cover: ../../assets/covers/sanofi-copd.jpg
 coverAlt: The "Vivre avec la BPCO" patient-information homepage
+fr:
+  summary: "Sites marketing Next.js pour les campagnes d'information patients de Sanofi."
+  contribution: "Travail sur le générateur de sites, correction d'un problème majeur de SSR et réduction de 70% les logs d'erreur des tests."
+  coverAlt: "La page d'accueil « Vivre avec la BPCO »"
 ---

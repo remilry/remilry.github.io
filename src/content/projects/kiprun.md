@@ -9,5 +9,9 @@ contribution: Built a multi-brand design system to share it with other Decathlon
 stack: [React, TypeScript]
 url: https://www.kiprun.com
 cover: ../../assets/covers/kiprun.jpg
-coverAlt: The Kiprun homepage, showing the KipSummit Race campaign
+coverAlt: The Kiprun homepage
+fr:
+  summary: "Site e-commerce de Kiprun, la marque de running de Decathlon."
+  contribution: "Développement d'un design system multi-marques, partagé avec les autres marques Decathlon."
+  coverAlt: "La page d'accueil de Kiprun"
 ---

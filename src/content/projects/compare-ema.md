@@ -10,4 +10,8 @@ stack: [Expo, React Native, React, Refine, NestJS, PostgreSQL, TypeScript]
 url: https://play.google.com/store/apps/details?id=fr.aphp.compareema
 cover: ../../assets/covers/compare-ema.png
 coverAlt: The ComPaRe EMA app icon
+fr:
+  summary: "Application de recherche mesurant les symptômes de maladies chroniques en temps réel."
+  contribution: "Développement de l'app Expo, du back-office et du backend. Publication sur les stores."
+  coverAlt: "Icône de l'application ComPaRe EMA"
 ---

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "./Hero.astro";
+import ProjectGrid from "./ProjectGrid.astro";
+import ContactBlock from "./ContactBlock.astro";
+import type { Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<BaseLayout locale={locale}>
+  <div class="mx-auto max-w-7xl px-6 pt-6 pb-14 sm:px-10 sm:pb-20 sm:pt-8">
+    <Hero locale={locale} />
+    <main>
+      <ProjectGrid locale={locale} />
+    </main>
+    <ContactBlock locale={locale} />
+  </div>
+</BaseLayout>

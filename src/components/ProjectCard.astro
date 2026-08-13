@@ -1,13 +1,16 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import { resolveProjectLocale } from "../i18n/resolveProjectLocale";
+import { t, type Locale } from "../i18n/ui";
 import CoverFallback from "./CoverFallback.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
+  locale: Locale;
 }
 
-const { project } = Astro.props;
+const { project, locale } = Astro.props;
 const {
   title,
   client,
@@ -20,8 +23,9 @@ const {
   website,
   cover,
   coverAlt,
-} = project.data;
+} = resolveProjectLocale(project.data, locale);
 const meta = stack.join(" · ");
+const opensInNewTab = t(locale, "opensInNewTab");
 // Shown as the secondary link's label, so it reads as a destination rather than "Website".
 const websiteLabel = website?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 ---
@@ -72,7 +76,7 @@ const websiteLabel = website?.replace(/^https?:\/\//, "").replace(/\/$/, "");
           class="underline-offset-4 hover:underline focus-visible:underline"
         >
           {title} <span aria-hidden="true">↗</span>
-          <span class="sr-only">(opens in a new tab)</span>
+          <span class="sr-only">{opensInNewTab}</span>
         </a>
       ) : (
         title
@@ -104,7 +108,7 @@ const websiteLabel = website?.replace(/^https?:\/\//, "").replace(/\/$/, "");
           class="text-ink-muted underline-offset-4 hover:underline focus-visible:underline"
         >
           {websiteLabel} <span aria-hidden="true">↗</span>
-          <span class="sr-only">(opens in a new tab)</span>
+          <span class="sr-only">{opensInNewTab}</span>
         </a>
       </p>
     )
