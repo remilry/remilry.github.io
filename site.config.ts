@@ -31,7 +31,7 @@ export const site: SiteConfig = {
   email: "leroy.remi59@gmail.com",
   linkedin: "https://www.linkedin.com/in/remi-leroy-2000",
   cv: "/cv.pdf",
-  url: "https://example.com",
+  url: "https://remilry.github.io",
   content: {
     en: {
       role: "Tech Lead, mobile & web",
