@@ -1,18 +1,29 @@
 ---
-import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
-import CoverFallback from './CoverFallback.astro';
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import CoverFallback from "./CoverFallback.astro";
 
 interface Props {
-  project: CollectionEntry<'projects'>;
+  project: CollectionEntry<"projects">;
 }
 
 const { project } = Astro.props;
-const { title, client, year, role, summary, stack, url, website, cover, coverAlt } =
-  project.data;
-const meta = [role, ...stack, year].join(' · ');
+const {
+  title,
+  client,
+  year,
+  role,
+  summary,
+  contribution,
+  stack,
+  url,
+  website,
+  cover,
+  coverAlt,
+} = project.data;
+const meta = stack.join(" · ");
 // Shown as the secondary link's label, so it reads as a destination rather than "Website".
-const websiteLabel = website?.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const websiteLabel = website?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 ---
 
 <article>
@@ -48,9 +59,19 @@ const websiteLabel = website?.replace(/^https?:\/\//, '').replace(/\/$/, '');
     }
   </h3>
 
-  {client && <p class="mt-1 text-[13px] text-ink-faint">{client}</p>}
+  {
+    client && (
+      <p class="mt-1 text-[13px] font-semibold text-ink-faint">{`${client} · ${role} · ${year}`}</p>
+    )
+  }
 
   <p class="mt-2 text-[13px] leading-relaxed text-ink-muted">{summary}</p>
+
+  {
+    contribution && (
+      <p class="mt-2 text-[13px] leading-relaxed text-ink-muted">{contribution}</p>
+    )
+  }
 
   {
     website && (
@@ -68,5 +89,7 @@ const websiteLabel = website?.replace(/^https?:\/\//, '').replace(/\/$/, '');
     )
   }
 
-  <p class="mt-3 text-[11px] uppercase tracking-[0.1em] text-ink-faint">{meta}</p>
+  <p class="mt-3 text-[11px] uppercase tracking-[0.1em] text-ink-faint">
+    {meta}
+  </p>
 </article>

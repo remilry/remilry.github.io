@@ -2,8 +2,10 @@
 title: Theodo Apps Design System
 client: Theodo Apps
 year: "2025-2026"
+startDate: "2025-01"
 role: Tech Lead
-summary: Created the design system now used across Theodo Apps projects.
+summary: A shared design system for Theodo Apps projects.
+contribution: Created it and rolled it out across the company's projects.
 stack: [React Native, Expo, Design systems, TypeScript]
 # Hidden for now — kept in the repo. Set to false to show it on the page again.
 draft: true

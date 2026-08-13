@@ -1,9 +1,11 @@
 ---
-title: france.tv on Fire TV
+title: France.tv on Fire TV
 client: France Télévisions
-year: "2023-2024"
+year: "2024"
+startDate: "2024-03"
 role: Software Engineer
-summary: Built the video player for the Vega OS app, and contributed to the open-source react-tv-space-navigation library.
+summary: France Télévisions' streaming app for Amazon Fire TV, running on Vega OS.
+contribution: Built the whole app, with focus on the video player and optimising for constrained TV hardware. Contribution to the open-source react-tv-space-navigation library.
 stack: [React Native, Vega OS, TypeScript]
 url: https://www.amazon.fr/France-T%C3%A9l%C3%A9visions-francetv-pluzz/dp/B009FXK6D4
 cover: ../../assets/covers/francetv-firetv.jpg

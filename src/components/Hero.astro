@@ -1,16 +1,26 @@
 ---
-import { site } from '../../site.config';
+import { site } from "../../site.config";
 ---
 
 <header>
-  <div class="flex items-baseline justify-between gap-4 border-b border-rule pb-6">
+  <div
+    class="flex items-baseline justify-between gap-4 border-b border-rule pb-6"
+  >
     <p class="text-[15px] font-medium">{site.name}</p>
-    {site.available && <p class="text-[13px] text-ink-faint">Available for work</p>}
+    {
+      site.available && (
+        <p class="text-[13px] text-ink-faint">Available for work</p>
+      )
+    }
   </div>
 
-  <h1 class="mt-9 max-w-[20ch] font-serif text-[34px] leading-[1.18] tracking-tight sm:text-[42px]">
+  <h1
+    class="mt-9 max-w-[30ch] font-serif text-[34px] leading-[1.18] tracking-tight sm:text-[42px]"
+  >
     {site.pitch}
   </h1>
 
-  <p class="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-ink-muted">{site.intro}</p>
+  <p class="mt-4 max-w-[60ch] text-[15px] leading-relaxed text-ink-muted">
+    {site.intro}
+  </p>
 </header>
