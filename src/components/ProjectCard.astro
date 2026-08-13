@@ -26,19 +26,40 @@ const meta = stack.join(" · ");
 const websiteLabel = website?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 ---
 
-<article>
+<article
+  class="border-b border-rule pb-6 [&:last-child]:border-b-0 md:[&:nth-last-child(2)]:border-b-0"
+>
   {
-    cover ? (
-      <Image
-        src={cover}
-        alt={coverAlt ?? `${title} — site cover`}
-        widths={[400, 800, 1200]}
-        sizes="(min-width: 768px) 45vw, 90vw"
-        class="aspect-[16/10] w-full rounded-sm border border-rule object-cover"
-      />
-    ) : (
-      <CoverFallback title={title} />
-    )
+    (() => {
+      const media = cover ? (
+        <Image
+          src={cover}
+          alt={coverAlt ?? `${title} — site cover`}
+          widths={[400, 800, 1200]}
+          sizes="(min-width: 768px) 45vw, 90vw"
+          class="aspect-[16/10] w-full rounded-sm border border-rule object-cover"
+        />
+      ) : (
+        <CoverFallback title={title} />
+      );
+      // The title already links to the project, so the cover link is a mouse
+      // convenience only — hidden from the tab order and screen readers to avoid
+      // a duplicate link to the same destination.
+      return url ? (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabindex="-1"
+          aria-hidden="true"
+          class="block rounded-sm focus-visible:outline-none"
+        >
+          {media}
+        </a>
+      ) : (
+        media
+      );
+    })()
   }
 
   <h3 class="mt-4 text-[17px] font-medium tracking-tight">
