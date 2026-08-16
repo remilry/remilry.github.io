@@ -17,8 +17,8 @@ export interface SiteConfig {
   available: boolean;
   email: string;
   linkedin: string;
-  /** Path to a PDF in `public/`, or null to hide the CV link entirely. */
-  cv: string | null;
+  /** Path to a PDF in `public/` per locale, or null to hide the CV link. */
+  cv: Record<Locale, string | null>;
   /** Canonical origin, used for canonical and Open Graph URLs. */
   url: string;
   /** Per-locale copy, keyed by locale. */
@@ -30,7 +30,7 @@ export const site: SiteConfig = {
   available: true,
   email: "leroy.remi59@gmail.com",
   linkedin: "https://www.linkedin.com/in/remi-leroy-2000",
-  cv: "/cv.pdf",
+  cv: { en: "/cv.pdf", fr: "/cv-fr.pdf" },
   url: "https://remilry.github.io",
   content: {
     en: {

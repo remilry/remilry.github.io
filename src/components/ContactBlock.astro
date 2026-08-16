@@ -7,6 +7,10 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+// Ask LinkedIn to render the profile in the page's language.
+const linkedinLocale = locale === "fr" ? "fr-FR" : "en-US";
+const linkedinHref = `${site.linkedin}/?locale=${linkedinLocale}`;
+const cvHref = site.cv[locale];
 ---
 
 <footer class="mt-24 border-t border-rule pt-8">
@@ -23,7 +27,7 @@ const { locale } = Astro.props;
     <li>
       <a
         class="underline-offset-4 hover:underline focus-visible:underline"
-        href={site.linkedin}
+        href={linkedinHref}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -32,9 +36,9 @@ const { locale } = Astro.props;
       </a>
     </li>
     {
-      site.cv && (
+      cvHref && (
         <li>
-          <a class="underline-offset-4 hover:underline focus-visible:underline" href={site.cv}>
+          <a class="underline-offset-4 hover:underline focus-visible:underline" href={cvHref}>
             {t(locale, "downloadCv")}
           </a>
         </li>
