@@ -34,18 +34,18 @@ export const site: SiteConfig = {
   url: "https://remilry.github.io",
   content: {
     en: {
-      role: "Tech Lead, mobile & web",
+      role: "Software Engineer, mobile & web",
       pitch:
         "I build mobile and web products that scale from a first release to millions of users.",
       intro:
-        "Tech Lead at Theodo Apps in Paris, building with React Native, Expo and Next.js across media, sport, health and fintech. Relocating to the Geneva–Lausanne area.",
+        "Software engineer based in Lausanne, building with React Native, Expo and Next.js across media, sport, health and fintech. Previously Tech Lead at Theodo Apps. Open to new opportunities.",
     },
     fr: {
-      role: "Tech Lead, mobile & web",
+      role: "Software Engineer, mobile & web",
       pitch:
         "Je conçois des produits mobiles et web, du premier lancement à des millions d'utilisateurs.",
       intro:
-        "Tech Lead chez Theodo Apps à Paris, je développe avec React Native, Expo et Next.js dans les médias, le sport, la santé et la fintech. En cours d’installation dans la région de Genève–Lausanne.",
+        "Software engineer basé à Lausanne, je développe avec React Native, Expo et Next.js dans les médias, le sport, la santé et la fintech. Ex-Tech Lead chez Theodo Apps. Ouvert à de nouvelles opportunités.",
     },
   },
 };
