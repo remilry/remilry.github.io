@@ -30,7 +30,7 @@ export const site: SiteConfig = {
   available: true,
   email: "leroy.remi59@gmail.com",
   linkedin: "https://www.linkedin.com/in/remi-leroy-2000",
-  cv: { en: "/cv.pdf", fr: "/cv-fr.pdf" },
+  cv: { en: null, fr: null },
   url: "https://remilry.github.io",
   content: {
     en: {
